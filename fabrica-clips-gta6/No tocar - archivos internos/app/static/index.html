@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fábrica de Clips GTA 6</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🎬%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/app.css?v=1.6.2">
+</head>
+<body>
+<script>if (/[?&]trabajo=/.test(location.search)) document.body.classList.add("abriendo");</script>
+<header class="top">
+  <div class="logo"><span class="logo-ico">🎬</span><div><b>Fábrica de Clips</b><small>GTA 6 · v1.6.2</small></div></div>
+  <nav class="nav-app" id="nav-app">
+    <button type="button" data-app="fabrica" class="activo">🎬 Fábrica</button>
+    <button type="button" data-app="ingresos">💰 Ingresos</button>
+  </nav>
+  <nav class="pasos" id="pasos-fabrica">
+    <button type="button" class="paso activo" data-ir="1"><i>1</i>Elige stream</button>
+    <span class="linea"></span>
+    <button type="button" class="paso" data-ir="2"><i>2</i>Genera clips</button>
+    <span class="linea"></span>
+    <button type="button" class="paso" data-ir="3"><i>3</i>Revisa</button>
+  </nav>
+  <div class="top-der">
+    <span id="pill-ia" class="pill">IA: Gratis</span>
+    <button type="button" id="btn-ajustes" class="btn ghost">⚙️ Ajustes</button>
+  </div>
+</header>
+
+<main id="app-fabrica">
+  <!-- PASO 1 -->
+  <section id="vista-1" class="vista activa">
+    <div class="hero">
+      <h1>De un stream de horas a <span class="grad">clips verticales listos</span></h1>
+      <p>Pega el enlace de un directo de GTA 6 o busca los de hoy. La app encuentra los gritos y los mejores momentos, y te monta los clips 9:16 con gancho y subtítulos.</p>
+      <div class="entrada">
+        <input id="url" placeholder="Pega aquí el enlace del stream (YouTube, Twitch o Kick)…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button type="button" id="btn-generar" class="btn primario grande">⚡ Generar clips</button>
+      </div>
+      <div class="abrir-stream-wrap">
+        <a id="btn-abrir-stream" class="abrir-stream oculto" href="#" target="_blank" rel="noopener">Abrir stream ↗</a>
+      </div>
+      <div class="o">o</div>
+      <button type="button" id="btn-buscar" class="btn buscar">🔎 Buscar streams de GTA 6 de hoy</button>
+      <div id="deps" class="deps"></div>
+    </div>
+
+    <div class="opciones">
+      <div class="op">
+        <label>Número de clips: <b id="txt-num">4</b></label>
+        <input type="range" id="op-num" min="1" max="25" value="4">
+        <label class="mt">Duración de cada clip</label>
+        <div class="chips" id="op-dur">
+          <button type="button" data-v="20">20 s</button><button type="button" data-v="30" class="activo">30 s</button><button type="button" data-v="45">45 s</button><button type="button" data-v="60">60 s</button>
+        </div>
+      </div>
+      <div class="op">
+        <label>¿Qué parte analizar?</label>
+        <div class="chips" id="op-min">
+          <button type="button" data-v="0" class="activo">Todo</button><button type="button" data-v="30">30 min</button><button type="button" data-v="60">1 h</button><button type="button" data-v="120">2 h</button><button type="button" data-v="tramo">Elegir tramo</button>
+        </div>
+        <div id="tramo" class="tramo oculto">
+          <label>Del minuto <input id="tramo-desde" type="number" min="0" step="1" inputmode="numeric" value="0"></label>
+          <label>al minuto <input id="tramo-hasta" type="number" min="1" step="1" inputmode="numeric" value="30"></label>
+          <small id="tramo-aviso" class="tramo-aviso"></small>
+        </div>
+        <div id="op-ia-bloque">
+        <label>IA que elige y escribe</label>
+        <div class="chips" id="op-ia"><button type="button" class="activo" data-v="local">Gratis</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="resultados-wrap" class="oculto">
+      <div class="titulo-sec"><h2 id="res-titulo">Streams de GTA 6 de hoy</h2>
+        <div class="busq"><input id="q" value="GTA 6 stream" autocomplete="off" spellcheck="false"><select id="periodo"><option value="hoy">Hoy</option><option value="semana">Esta semana</option></select><button type="button" id="btn-rebuscar" class="btn ghost">Buscar</button></div>
+      </div>
+      <div id="resultados" class="grid-streams"></div>
+    </div>
+
+    <div id="historial-wrap">
+      <div class="titulo-sec"><h2>Historial de clips</h2></div>
+      <div id="historial" class="historial"></div>
+    </div>
+  </section>
+
+  <!-- PASO 2 -->
+  <section id="vista-2" class="vista">
+    <div class="trabajo-card">
+      <img id="t-mini" class="oculto" alt="">
+      <div>
+        <small id="t-canal"></small>
+        <h2 id="t-titulo">Preparando…</h2>
+        <p id="t-msg" class="muted"></p>
+      </div>
+    </div>
+    <div class="fases" id="fases"></div>
+    <div class="barra"><div id="barra"></div></div>
+    <div class="barra-txt"><span id="pct">0 %</span><span id="crono">0:00</span></div>
+    <div id="avisos"></div>
+    <div id="previa" class="feed mini-feed"></div>
+    <div class="centro fila-acciones-paso">
+      <button type="button" id="btn-cancelar" class="btn ghost oculto">✋ Cancelar</button>
+      <button type="button" id="btn-volver-1" class="btn ghost">← Cambiar de stream</button>
+      <button type="button" id="btn-ver-clips" class="btn primario oculto">Ver clips ➜</button>
+    </div>
+  </section>
+
+  <!-- PASO 3 -->
+  <section id="vista-3" class="vista">
+    <div class="titulo-sec">
+      <div><h2 id="f-titulo">Tus clips</h2><p class="muted" id="f-sub"></p></div>
+      <div class="feed-acc">
+        <button type="button" id="btn-zip-aprobados" class="btn ghost oculto">⬇️ Descargar aprobados (.zip)</button>
+        <div class="tabs" id="filtros">
+          <button type="button" data-f="todos" class="activo">Todos</button>
+          <button type="button" data-f="pendiente">Por revisar</button>
+          <button type="button" data-f="aprobado">Aprobados</button>
+          <button type="button" data-f="descartado">Descartados</button>
+        </div>
+      </div>
+    </div>
+    <div id="feed" class="feed"></div>
+  </section>
+</main>
+
+
+<!-- INGRESOS (dashboard; la config vive en Ajustes) -->
+<main id="app-ingresos" class="oculto">
+  <div class="dash-top">
+    <div>
+      <h1>Ingresos</h1>
+      <p class="muted" id="ing-sub">Estimación con las visitas nuevas de tus cuentas desde que las añadiste y tu tarifa.</p>
+    </div>
+    <div class="dash-acc">
+      <span class="badge-tarifa" id="ing-badge"></span>
+      <button type="button" id="btn-ing-recargar" class="btn ghost">↻ Recargar visitas</button>
+    </div>
+  </div>
+  <div id="ing-vacio" class="vacio elegante oculto">
+    <b>Aún no hay cuentas en seguimiento</b>
+    <p>En Ajustes puedes poner tu tarifa por cada 1.000 visitas y añadir el enlace de tus cuentas (YouTube, TikTok o Instagram).</p>
+    <button type="button" id="btn-ing-vacio" class="btn primario">⚙ Configurar cuentas y tarifa</button>
+  </div>
+  <div id="ing-cuerpo">
+    <div class="dash" id="ing-dash"></div>
+    <div class="panel graf-panel">
+      <div class="graf-cab">
+        <h3>Evolución</h3>
+        <div class="chips" id="ing-graf-metrica">
+          <button type="button" data-v="ingresos" class="activo">Ingresos</button>
+          <button type="button" data-v="visitas">Visitas</button>
+        </div>
+      </div>
+      <div id="ing-graf"></div>
+    </div>
+    <div class="panel">
+      <h3>Rendimiento</h3>
+      <div id="ing-lista" class="ing-tabla"></div>
+    </div>
+  </div>
+</main>
+
+<!-- AJUSTES (IA + ingresos) -->
+<aside id="ajustes" class="cajon">
+  <div class="cajon-cab"><h2>⚙️ Ajustes</h2><button type="button" class="btn ghost" data-cerrar>✕</button></div>
+  <h3>Elige tu IA</h3>
+  <div id="prov"></div>
+  <div id="prov-detalle"></div>
+  <label>Idioma de los ganchos y textos</label>
+  <div class="chips" id="aj-idioma"><button type="button" data-v="es">Español</button><button type="button" data-v="en" class="activo">Inglés</button></div>
+  <small class="muted">Recomendado: inglés para mayor alcance en las campañas.</small>
+  <label class="check"><input type="checkbox" id="aj-subs" checked> Subtítulos estilo viral (palabra a palabra)</label>
+
+  <div id="aj-ingresos" class="aj-bloque">
+    <h3>Ingresos y cuentas</h3>
+    <p class="muted">La tarifa solo se usa para estimar lo que podrías estar ganando. Se guarda en tu ordenador.</p>
+    <label>Tarifa por cada 1.000 visitas</label>
+    <div class="cpm-fila">
+      <input id="aj-cpm" type="text" inputmode="decimal" autocomplete="off" value="1,50" aria-label="Tarifa por cada 1.000 visitas">
+      <div class="chips" id="aj-moneda">
+        <button type="button" data-v="USD" class="activo">$</button>
+        <button type="button" data-v="EUR">€</button>
+      </div>
+    </div>
+    <small class="muted">Ejemplo: 1,50 $ por cada 1.000 visitas (lo habitual en muchas campañas de clipping).</small>
+    <label>Mis cuentas</label>
+    <div class="entrada aj-ing-add">
+      <input id="aj-ing-url" placeholder="https://www.youtube.com/@tu-cuenta  o  https://youtu.be/…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="button" id="btn-aj-ing-add" class="btn">＋ Añadir</button>
+    </div>
+    <div id="aj-ig-conectar"></div>
+    <div id="aj-ing-lista" class="aj-ing-lista"></div>
+  </div>
+  <div class="cajon-pie"><button type="button" id="btn-guardar" class="btn primario">Guardar ajustes</button></div>
+</aside>
+<div id="velo" class="velo"></div>
+
+<div id="modal-campana" class="modal oculto" role="dialog" aria-labelledby="titulo-campana" aria-modal="true">
+  <div class="modal-caja">
+    <button type="button" class="btn ghost cerrar" id="btn-cerrar-campana" aria-label="Cerrar">✕</button>
+    <h2 id="titulo-campana">Clip listo para la campaña</h2>
+    <p class="muted">El vídeo se está descargando y el texto ya está en el portapapeles. Súbelo a tu red y envía el enlace a Content Rewards en menos de 30 minutos.</p>
+    <div class="cuenta-atras"><span id="cuenta">30:00</span><small>para enviarlo a la campaña</small></div>
+    <ol class="mini-pasos">
+      <li>Abre tu campaña en Content Rewards (antes Whop).</li>
+      <li>Pulsa <b>Submit clip</b> y pega el enlace.</li>
+      <li>La cuenta tiene que estar conectada <b>dentro de Content Rewards</b>.</li>
+    </ol>
+    <p class="muted"><b>Un clip, una cuenta.</b> Si subes el mismo vídeo en varias cuentas, Instagram y TikTok lo detectan como repetido y la segunda subida casi no recibe visitas. Para otra cuenta, usa otro clip.</p>
+    <a class="btn primario grande" href="https://contentrewards.com/c/discover" target="_blank" rel="noopener">Abrir Content Rewards ➜</a>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<div id="fabrica-cerrada" class="fabrica-cerrada oculto" role="alertdialog" aria-live="assertive">
+  <div class="caja"><h2>La fábrica se ha cerrado</h2>
+    <p>Se ha cerrado la ventana de inicio (la que se abre al hacer doble clic en «Abrir fabrica»), y con ella la fábrica.</p>
+    <p>Para seguir, vuelve a hacer doble clic en «Abrir fabrica» y espera a que se abra esta página otra vez. Tus clips y tus ajustes siguen guardados.</p>
+    <small class="muted">Si la vuelves a abrir, esta página se recarga sola.</small></div>
+</div>
+<script src="/static/app.js?v=1.6.2"></script>
+</body>
+</html>

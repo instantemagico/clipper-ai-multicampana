@@ -1,0 +1,18 @@
+Ayúdame a abrir en mi ordenador la "Fábrica de Clips GTA 6". Normalmente se abre sola con doble clic, pero a mí no me ha funcionado. Explícamelo con palabras sencillas, sin tecnicismos. Si puedes usar mi ordenador, hazlo tú. Si no, dime las cosas de una en una y espera a que te diga qué ha salido antes de seguir.
+
+Cómo es la fábrica (para que lo sepas tú):
+- Es una carpeta "fabrica-clips-gta6" (normalmente en Descargas o en el Escritorio; si solo está el .zip, hay que descomprimirlo: en Windows, clic derecho → "Extraer todo"). Dentro hay "Abrir fabrica (Mac).command", "Abrir fabrica (Windows).bat" y la carpeta "No tocar - archivos internos".
+- Al abrir el lanzador, la primera vez descarga sola lo que necesita dentro de "No tocar - archivos internos". No necesita permisos de administrador. Necesita internet.
+
+Qué hacer:
+1. Pregúntame qué mensaje sale en la ventana al hacer doble clic en el lanzador y arréglalo a partir de ahí.
+2. Mac (depende de la versión de macOS: manzana → Acerca de este Mac). (macOS 15 o más nuevo; el clic derecho > Abrir ya no sirve) Salen dos avisos y en los dos el botón azul es "Trasladar a la Papelera": NO lo pulses nunca. En el primero (azul "Trasladar a la Papelera" y gris "Aceptar") pulsa "Aceptar", ve a Ajustes del Sistema → Privacidad y seguridad, baja hasta abajo y pulsa "Abrir igualmente" (ese botón dura aproximadamente una hora). El aviso vuelve a aparecer solo, sin hacer otro doble clic, con tres botones: pulsa "Abrir igualmente". Saldrá "Estás intentando abrir una app que puede dañar el Mac o comprometer tu privacidad" y pedirá nombre y contraseña de administración (la misma con la que entra al Mac): escríbela y pulsa "Aceptar". (macOS 13 o 14) El aviso dice "desarrollador no identificado" y solo tiene "Aceptar": púlsalo; luego clic derecho (o Control + clic) en "Abrir fabrica (Mac)" → "Abrir"; en el aviso "¿Seguro que quieres abrirlo?" el botón azul es "Cancelar" (no lo pulses): pulsa el gris "Abrir". Así no pide contraseña. En ambos casos, cuando salga "Terminal quiere acceder a los archivos de tu carpeta Descargas", pulsa "Permitir" (si saliera dos veces, "Permitir" las dos).
+   Windows: si sale "Abrir archivo - Advertencia de seguridad: No se pudo comprobar el editor" (botones "Ejecutar" y "Cancelar"), pulsa "Ejecutar". Si sale "Windows protegió su PC", pulsa "Más información" → "Ejecutar de todas formas".
+3. Si se quedó a medias (por ejemplo, se cortó internet), borra dentro de "No tocar - archivos internos" las carpetas ocultas que haya creado esa primera preparación y vuelve a abrir el lanzador.
+4. Cuando funcione, la ventana con texto dice "Fábrica de Clips GTA 6 lista en http://127.0.0.1:8765" y se abre sola en el navegador (en la dirección que sale en su ventana). Esa ventana tiene que quedarse abierta mientras se usa.
+
+Uso (después de abrirla):
+- Funciona desde el primer momento en modo Gratis, sin cuentas.
+- Para usar Claude, ChatGPT o Gemini con mi propia cuenta: en Ajustes, botón "Conectar". La fábrica lo prepara sola y abre la página de inicio de sesión en el navegador; solo hay que entrar con la cuenta.
+
+Si algún paso falla, arréglalo y sigue hasta que vea la fábrica abierta.

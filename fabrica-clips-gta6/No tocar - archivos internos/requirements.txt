@@ -1,0 +1,7 @@
+yt-dlp[default,deno]>=2026.11.23
+websockets>=13.0                 # lee las visitas de Instagram
+numpy>=1.24
+pillow>=10.0
+opencv-python-headless>=4.8,<5   # comprueba que en la cámara se ve la cara entera (si falla, se monta sin comprobar)
+# Opcional: transcribir streams sin subtítulos (Twitch, Kick, etc.) en tu ordenador
+# faster-whisper>=1.1
