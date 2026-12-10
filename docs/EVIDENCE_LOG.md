@@ -15,10 +15,11 @@ Este registro demuestra qué se inspeccionó, implementó y probó. No sustituye
 
 | Fecha | Artefacto | Acción | Resultado | Evidencia |
 |---|---|---|---|---|
-| 2026-12-09 | SPEC/BLUEPRINT_V2.md | Crear documento maestro V2.0 | Documento creado; implementación no verificada | Commit GitHub de creación |
+| 2026-12-09 | SPEC/BLUEPRINT_V2.md | Crear documento maestro de alcance V2.0 | Documento creado; implementación no verificada | Commit GitHub de creación |
 | 2026-12-09 | docs/architecture/ARCHITECTURE.md | Crear arquitectura objetivo | Documento creado; código aún debe reconciliarse | Commit GitHub de creación |
 | 2026-12-09 | docs/IMPLEMENTATION_CHECKLIST.md | Crear checklist y gates | Documento creado; tareas de software no se declaran completadas | Commit GitHub de creación |
 | 2026-12-09 | docs/EVIDENCE_LOG.md | Crear registro de evidencia | Plantilla inicial; no contiene resultados de pruebas de producto | Commit GitHub de creación |
+| 2026-12-10 | SPEC/GUIA_MAESTRA_CONSTRUCCION_V2.md | Integrar Guía Maestra de construcción V2.0 | Documento rector de secuencia, gates, evidencia y gobernanza creado; no implica implementación de software ni tests PASS | Commit GitHub de integración; confirmar SHA/URL tras commit |
 
 ## Auditoría del repositorio
 
